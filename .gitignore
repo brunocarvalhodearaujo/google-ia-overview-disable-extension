@@ -1,0 +1,11 @@
+# Artefatos gerados (regere com `make`)
+dist/
+build/
+icons/
+
+# Python
+__pycache__/
+.ruff_cache/
+
+# macOS
+.DS_Store
