@@ -104,7 +104,7 @@ const hidesResults = (el) =>
   el.matches(RESULTS_AREA_SELECTOR) || !!el.querySelector(RESULTS_AREA_SELECTOR)
 
 // Para cada título correspondente, verifica os dois possíveis contêineres div
-function getAiContainerParent (startEl) {
+function getAiContainerParent(startEl) {
   let el = startEl
 
   while (el && el.parentElement) {
@@ -140,7 +140,7 @@ function getAiContainerParent (startEl) {
   return startEl
 }
 
-function getResultBlock (startEl) {
+function getResultBlock(startEl) {
   let el = startEl
 
   while (el && el.parentElement) {

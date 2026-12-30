@@ -36,7 +36,9 @@
         "https://www.google.at/search*",
         "https://www.google.be/search*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "src/index.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
