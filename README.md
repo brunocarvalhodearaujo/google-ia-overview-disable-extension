@@ -35,13 +35,15 @@ tools/          # gerador dos ícones (Python puro)
 make            # ícones + zip do Chrome + projeto Xcode do Safari (se houver Xcode)
 make icons      # regenera os ícones PNG
 make chrome     # gera dist/google-ia-overview-blocker-chrome-<versão>.zip
-make safari     # empacota para Safari via xcrun (requer macOS + Xcode)
+make safari     # empacota para Safari no macOS via xcrun (requer macOS + Xcode)
+make safari-ios # empacota para Safari no iOS via xcrun (requer macOS + Xcode)
 make clean      # remove dist/, build/ e icons/
 ```
 
 A versão do pacote vem de `manifest.json`. O zip do Chrome pode ser carregado em
-`chrome://extensions`; o projeto gerado em `build/safari` é aberto no Xcode — clique
-em **Run** para instalar a extensão no Safari.
+`chrome://extensions`; os projetos gerados em `build/safari` (macOS) e
+`build/safari-ios` (iOS) são abertos no Xcode — clique em **Run** para instalar a
+extensão no Safari.
 
 ## Instalação no Chrome
 
@@ -65,17 +67,33 @@ em **Run** para instalar a extensão no Safari.
 > Extensões temporárias são removidas após 24 h ou ao sair do Safari. Para uso
 > permanente, use a Opção B.
 
-### Opção B — pacote permanente via Xcode (distribuição)
+### Opção B — pacote permanente via Xcode (macOS)
 
 No Mac, com o Xcode instalado:
 
 ```sh
-make safari     # ou diretamente: xcrun safari-web-extension-packager --macos-only .
+make safari
 ```
 
 O tool cria um projeto Xcode que empacota esta extensão num app contêiner; abra o
 projeto gerado e clique em **Run** para instalá-la no Safari. Para distribuir, é
 necessário fazer parte do Apple Developer Program e publicar via App Store Connect.
+
+### Opção C — iPhone/iPad (iOS)
+
+```sh
+make safari-ios
+```
+
+1. Abra o projeto gerado em `build/safari-ios` no Xcode.
+2. Selecione um iPhone (ou simulador) como destino e clique em **Run**. Para usar um
+   dispositivo físico, configure um Apple ID nas *Signing & Capabilities* do Xcode
+   (conta gratuita basta; o provisioning expira em 7 dias).
+3. O app contêiner precisa abrir uma vez para a extensão ser registrada no Safari —
+   depois pode fechá-lo.
+4. No iPhone, vá em **Ajustes > Safari > Extensões** e habilite **Google IA Overview
+   Blocker**.
+5. Faça uma busca no Google — os blocos de IA somem.
 
 ## Personalização
 
