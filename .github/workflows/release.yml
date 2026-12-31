@@ -1,0 +1,37 @@
+# Gera a extensão Chrome e publica no GitHub Releases ao criar uma tag.
+#
+# Uso:
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# O workflow roda `make icons chrome` (versão vem de manifest.json) e anexa o
+# zip gerado em dist/ à release da tag, com notas automáticas de release.
+
+name: Release da extensão Chrome
+
+on:
+  push:
+    tags:
+      # Qualquer tag nova dispara a release; para restringir a versões no
+      # formato v* (ex.: v1.2.3), troque '*' por 'v*'.
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  chrome:
+    name: Empacotar e publicar a extensão Chrome
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v5
+
+      - name: Gerar ícones e empacotar a extensão Chrome
+        run: make icons chrome
+
+      - name: Publicar no GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
