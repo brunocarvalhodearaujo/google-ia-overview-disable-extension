@@ -26,7 +26,8 @@ const AI_OVERVIEW_PATTERNS = [
   /resumo de ia/i, // pt-BR
   /resumo da ia/i, // pt-BR
   /visão geral com ia/i, // pt
-  /visão geral de ia/i // pt
+  /visão geral de ia/i, // pt
+  /visão geral criada por ia/i // pt-BR
 ]
 
 // Seletores DOM principais
