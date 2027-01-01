@@ -101,11 +101,12 @@ hiddenControlStyle.textContent = `
 // Coluna de resultados: nunca ocultar isto nem nada que o contenha
 const RESULTS_AREA_SELECTOR = '#center_col, #search, #rso'
 
-const hidesResults = (el) =>
-  el.matches(RESULTS_AREA_SELECTOR) || !!el.querySelector(RESULTS_AREA_SELECTOR)
+const hidesResults = (el) => {
+  return el.matches(RESULTS_AREA_SELECTOR) || !!el.querySelector(RESULTS_AREA_SELECTOR)
+}
 
 // Para cada título correspondente, verifica os dois possíveis contêineres div
-function getAiContainerParent(startEl) {
+function getAiContainerParent (startEl) {
   let el = startEl
 
   while (el && el.parentElement) {
@@ -126,11 +127,9 @@ function getAiContainerParent(startEl) {
     // ortográfica "Você quis dizer"), então para abaixo de qualquer pai que também
     // guarde conteúdo não-IA
     const nonAiContent = `${RESULTS_AREA_SELECTOR}, ${DOM_SELECTORS.NON_AI_CONTENT}`
-    const holdsNonAiContent = [...parent.children].some(
-      (child) =>
-        child !== el &&
-        (child.matches(nonAiContent) || child.querySelector(nonAiContent))
-    )
+    const holdsNonAiContent = [...parent.children].some((child) => {
+      return child !== el && (child.matches(nonAiContent) || child.querySelector(nonAiContent))
+    })
     if (holdsNonAiContent) {
       return el
     }
@@ -141,7 +140,7 @@ function getAiContainerParent(startEl) {
   return startEl
 }
 
-function getResultBlock(startEl) {
+function getResultBlock (startEl) {
   let el = startEl
 
   while (el && el.parentElement) {
@@ -190,12 +189,16 @@ const getAiOverviewTitleBlocks = (mainBody) => {
   }
 
   return [...mainBody.querySelectorAll("h1, h2, h3, [role='heading']")]
-    .filter((heading) =>
-      AI_OVERVIEW_PATTERNS.some((pattern) => pattern.test(heading.textContent.trim()))
-    )
+    .filter((heading) => {
+      return AI_OVERVIEW_PATTERNS.some((pattern) => {
+        return pattern.test(heading.textContent.trim())
+      })
+    })
     .map(getAiContainerParent)
     // Somente caixas acima dos resultados: nunca #rso nem nada que o contenha
-    .filter((block) => block.parentElement?.id === 'rcnt' && !hidesResults(block))
+    .filter((block) => {
+      return block.parentElement?.id === 'rcnt' && !hidesResults(block)
+    })
 }
 
 // Alguns painéis trazem um rótulo "AI Overview" sobre conteúdo não-IA (ex.: o
@@ -214,9 +217,9 @@ const getStrayAiOverviewLabels = (mainBody) => {
         return false
       }
       const label = heading.textContent.trim()
-      return AI_OVERVIEW_PATTERNS.some(
-        (pattern) => pattern.test(label) && label.replace(pattern, '').trim() === ''
-      )
+      return AI_OVERVIEW_PATTERNS.some((pattern) => {
+        return pattern.test(label) && label.replace(pattern, '').trim() === ''
+      })
     })
     .map((heading) => {
       const label = heading.textContent.trim()
@@ -250,9 +253,9 @@ const syncResultWrapper = (block) => {
     return
   }
 
-  const isEmpty = [...wrapper.children].every(
-    (child) => getComputedStyle(child).display === CSS_VALUES.HIDDEN
-  )
+  const isEmpty = [...wrapper.children].every((child) => {
+    return getComputedStyle(child).display === CSS_VALUES.HIDDEN
+  })
   if (isEmpty && !wrapper.hasAttribute(EMPTY_WRAPPER_ATTR)) {
     wrapper.setAttribute(EMPTY_WRAPPER_ATTR, wrapper.style.display)
     wrapper.style.display = CSS_VALUES.HIDDEN
@@ -287,10 +290,16 @@ const getThingsToKnow = () => {
 // Cada seção é o filho do elemento mais próximo que contém todos os títulos das seções
 const getThingsToKnowSections = (titles) => {
   let list = titles[0].parentElement
-  while (!titles.every((title) => list.contains(title))) {
+  while (!titles.every((title) => {
+    return list.contains(title)
+  })) {
     list = list.parentElement
   }
-  return titles.map((title) => [...list.children].find((child) => child.contains(title)))
+  return titles.map((title) => {
+    return [...list.children].find((child) => {
+      return child.contains(title)
+    })
+  })
 }
 
 // Oculta as seções de IA, ou o bloco inteiro (incluindo o cabeçalho) se todas
@@ -298,9 +307,9 @@ const getThingsToKnowSections = (titles) => {
 const hideThingsToKnow = (block) => {
   const titles = [...block.querySelectorAll(DOM_SELECTORS.THINGS_TO_KNOW_TITLE)]
   const sections = titles.length > 1 ? getThingsToKnowSections(titles) : [block]
-  const aiSections = sections.filter(
-    (section) => !section.querySelector(DOM_SELECTORS.THINGS_TO_KNOW_CONTENT)
-  )
+  const aiSections = sections.filter((section) => {
+    return !section.querySelector(DOM_SELECTORS.THINGS_TO_KNOW_CONTENT)
+  })
 
   if (aiSections.length === sections.length) {
     block.style.display = CSS_VALUES.HIDDEN
@@ -343,8 +352,9 @@ const getAiModeTabs = () => {
   return [...tabs]
 }
 
-const isAiModePage = () =>
-  new URLSearchParams(window.location.search).get('udm') === AI_MODE_UDM
+const isAiModePage = () => {
+  return new URLSearchParams(window.location.search).get('udm') === AI_MODE_UDM
+}
 
 // O botão do AI Mode na caixa de busca não tem destino de link, então é casado pelo
 // rótulo. As abas do AI Mode trazem o rótulo no idioma da página, com o inglês
@@ -396,7 +406,9 @@ const getPlusSlot = (plusButton, form) => {
 
   const menu = document.getElementById(plusButton.getAttribute('aria-controls'))
   const holdsOtherControls = [...slot.querySelectorAll(SEARCH_BOX_SELECTORS.CONTROL)].some(
-    (control) => !plusButton.contains(control) && !menu?.contains(control)
+    (control) => {
+      return !plusButton.contains(control) && !menu?.contains(control)
+    }
   )
   return holdsOtherControls ? null : slot
 }
@@ -426,7 +438,9 @@ const hideSearchBoxAi = () => {
     }
   })
 
-  hidden.forEach((el) => el.setAttribute(HIDDEN_CONTROL_ATTR, ''))
+  hidden.forEach((el) => {
+    el.setAttribute(HIDDEN_CONTROL_ATTR, '')
+  })
   plusSlot?.setAttribute(PLUS_SLOT_ATTR, '')
 }
 

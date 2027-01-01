@@ -3,6 +3,9 @@ dist/
 build/
 icons/
 
+# Node (gate de lint: skill standard-style)
+node_modules/
+
 # Python
 __pycache__/
 .ruff_cache/
